@@ -84,7 +84,27 @@ findings.md
 progress.md
 task_plan.md
 CLAUDE.md
-docs/superpowers/
+docs/
+
+# 不上传的说明文档
+QUICKSTART.md
+API-PLATFORM-COMPARISON.md
+API-CONFIG-GUIDE.md
+
+# 测试脚本（本地开发用）
+backend/test_*.py
+test-*.py
+
+# 数据 JSON：仅保留 data/中国植物物种名录.json
+backend/data/knowledge_base/
+backend/data/plant_db/
+backend/data/name_cache/
+data/plant_db/
+data/name_cache/
+data/*.mdb
+data/extract_plant_data.py
+data/**/*.json
+!data/中国植物物种名录.json
 
 # 课程/作业/论文（不上传 GitHub）
 *.doc
