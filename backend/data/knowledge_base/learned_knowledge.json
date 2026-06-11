@@ -1,0 +1,92 @@
+{
+  "plants": {},
+  "rules": [
+    {
+      "plant": null,
+      "source": "llm_response",
+      "type": "light_preference",
+      "action": "full_sun",
+      "value": "充足光照",
+      "original_rule": "光照: 充足光照",
+      "confidence": 0.5,
+      "created_at": "2026-04-29T03:00:00.012339"
+    },
+    {
+      "plant": "多肉",
+      "source": "llm_response",
+      "type": "light_preference",
+      "action": "indirect_light",
+      "value": "散射光",
+      "original_rule": "光照: 散射光",
+      "confidence": 0.5,
+      "created_at": "2026-04-29T03:00:00.012381"
+    },
+    {
+      "plant": null,
+      "source": "llm_response",
+      "type": "light_preference",
+      "action": "indirect_light",
+      "value": "散射光",
+      "original_rule": "光照: 散射光",
+      "confidence": 0.5,
+      "created_at": "2026-04-29T03:00:00.012396"
+    },
+    {
+      "plant": null,
+      "source": "llm_response",
+      "type": "light_preference",
+      "action": "direct_sun",
+      "value": "直射光",
+      "original_rule": "光照: 直射光",
+      "confidence": 0.5,
+      "created_at": "2026-04-29T03:00:00.012577"
+    },
+    {
+      "plant": "龟背竹",
+      "source": "llm_response",
+      "type": "light_preference",
+      "action": "indirect_light",
+      "value": "散射光",
+      "original_rule": "光照: 散射光",
+      "confidence": 0.5,
+      "created_at": "2026-04-29T03:00:00.012676"
+    },
+    {
+      "plant": "仙客来",
+      "source": "llm_response",
+      "type": "light_preference",
+      "action": "indirect_light",
+      "value": "散射光",
+      "original_rule": "光照: 散射光",
+      "confidence": 0.5,
+      "created_at": "2026-04-29T03:00:00.012693"
+    },
+    {
+      "plant": "仙客来",
+      "source": "llm_response",
+      "type": "light_preference",
+      "action": "partial_shade",
+      "value": "半阴",
+      "original_rule": "光照: 半阴",
+      "confidence": 0.5,
+      "created_at": "2026-04-29T03:00:00.012733"
+    },
+    {
+      "plant": "芦荟",
+      "source": "llm_response",
+      "type": "light_preference",
+      "action": "indirect_light",
+      "value": "散射光",
+      "original_rule": "光照: 散射光",
+      "confidence": 0.5,
+      "created_at": "2026-04-29T03:00:00.012747"
+    }
+  ],
+  "last_updated": "2026-04-29T03:00:00.046973",
+  "version": 9,
+  "stats": {
+    "total_rules": 8,
+    "added": 0,
+    "updated": 0
+  }
+}

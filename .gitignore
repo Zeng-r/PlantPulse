@@ -1,0 +1,92 @@
+# Python
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environment
+venv/
+ENV/
+env/
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Build
+dist/
+build/
+*.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment Variables — 切勿提交 API Key
+.env
+.env.local
+.env.*.local
+backend/.env
+!backend/.env.example
+!frontend/.env.example
+
+# 本地运行时数据（含用户记忆、聊天记录，开源勿上传）
+backend/data/plantpulse.db
+backend/data/plantpulse.db-shm
+backend/data/plantpulse.db-wal
+backend/data/memory/**
+!backend/data/memory/_migration/
+data/memory/
+
+# Logs
+*.log
+logs/
+
+# Temporary
+*.tmp
+*.temp
+.cache/
+
+# CodeArts
+.codeartsdoer/
+.arts/
+
+# 课程/本地文档（可选，不上传 GitHub）
+*.doc
+*.docx
+*.pdf
+作业*.md
+学号-*.docx
+scripts/generate_course_paper.py
+
+# Claude 本地配置（含个人路径）
+.claude/settings.local.json
+
+# 备份
+*.bak
