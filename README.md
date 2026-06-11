@@ -1,63 +1,71 @@
-# 植物养护助手 - PlantPulse
+# PlantPulse · 植物养护助手
 
-🌱 一个AI驱动的植物养护助手,帮助您科学养护植物。
+AI 驱动的智能植物养护应用：对话即操作、天气联动决策、植物库与养护日历、智能告警与长期记忆。
 
-## 项目简介
+面向城市室内植物爱好者，解决「有知识没数据、有提醒没环境感知」的养护痛点。
 
-植物养护助手是一个集植物识别、养护建议、症状诊断、智能提醒于一体的AI应用。通过拍照识别植物品种,通过对话询问植物状态,提供个性化的养护建议。
+---
 
-### 核心功能
+## 功能概览
 
-- **植物品种识别**: 拍照识别植物品种(准确率85-95%)
-- **养护建议**: 基于植物品种提供个性化养护建议
-- **症状诊断**: 通过对话诊断植物健康问题
-- **智能提醒**: 自动提醒浇水、施肥、换盆等养护事项
-- **长期记忆**: 记住您的植物清单和养护记录
-- **语音交互**: 支持语音记录养护操作(待实现)
+| 模块 | 说明 |
+|------|------|
+| **智能对话** | 三层意图识别 + 安全兜底；说「今天给绿萝浇了水」自动记养护记录 |
+| **植物识别** | PlantNet 拍照识别，写入植物库 |
+| **天气联动** | 和风天气 + 品种规则 + 健康分，评估是否该浇水/调整日程 |
+| **智能告警** | 浇水逾期、频率异常等策略检测，支持一键处理 |
+| **植物库 & 相册** | 健康分检测、照片对比、派生字段统一由后端计算 |
+| **养护日历** | 月/周/日视图、待办、周报/月报 |
+| **长期记忆** | 用户画像、每日日志、Markdown LTM，会话越用越个性化 |
+| **控制台** | 天气、环境、统计、待办聚合展示 |
+
+---
 
 ## 技术栈
 
-### 前端
-- Vue 3 + Vite
-- Element Plus
-- Axios
+| 层 | 技术 |
+|----|------|
+| 前端 | Vue 3、Vite、Element Plus、Pinia、Axios |
+| 后端 | FastAPI、Pydantic、LangChain |
+| AI | 通义千问（DashScope） |
+| 外部 API | PlantNet、和风天气 |
+| 存储 | SQLite + 设备级 Markdown/JSON 记忆目录 |
+| 定时任务 | APScheduler（天气评估、主动推送等） |
 
-### 后端
-- FastAPI
-- LangChain
-- 通义千问(LLM)
-- PlantNet(植物识别)
+---
 
 ## 快速开始
 
-### 1. 环境要求
+### 环境要求
 
-- Node.js >= 16
-- Python >= 3.8
+- **Node.js** ≥ 16  
+- **Python** ≥ 3.10（推荐 3.11+）  
+- 通义千问、PlantNet、和风天气的 API Key（见下方）
 
-### 2. 安装依赖
+### 1. 克隆并安装依赖
 
-#### 前端
 ```bash
-cd frontend
+git clone https://github.com/你的用户名/PlantPulse.git
+cd PlantPulse
+
+# 后端
+cd backend
+pip install -r requirements.txt
+
+# 前端
+cd ../frontend
 npm install
 ```
 
-#### 后端
-```bash
-cd backend
-pip install -r requirements.txt
-```
-
-### 3. 配置 API 密钥
+### 2. 配置环境变量
 
 ```bash
 cd backend
-copy .env.example .env   # Windows
-# cp .env.example .env   # Linux/macOS
+copy .env.example .env      # Windows
+# cp .env.example .env      # Linux / macOS
 ```
 
-编辑 `backend/.env`，填入你的 Key（**切勿将 `.env` 提交到 Git**）：
+编辑 `backend/.env`，填入你的 Key（**不要提交 `.env`**）：
 
 ```env
 DASHSCOPE_API_KEY=your-dashscope-api-key
@@ -65,127 +73,112 @@ PLANTNET_API_KEY=your-plantnet-api-key
 QWEATHER_API_KEY=your-qweather-api-key
 ```
 
-完整可选项见 `backend/.env.example`（含 VL 模型、TTS、和风 Host 等）。
+可选项（TTS、和风 Host 等）见 [`backend/.env.example`](backend/.env.example)。
 
-**获取 API 密钥：**
-- 通义千问 / DashScope: https://dashscope.console.aliyun.com/
-- PlantNet: https://my.plantnet.org/
-- 和风天气: https://dev.qweather.com/
+**Key 申请地址：**
 
-### 4. 启动服务
+- [DashScope 控制台](https://dashscope.console.aliyun.com/)
+- [PlantNet](https://my.plantnet.org/)
+- [和风天气开发平台](https://dev.qweather.com/)
 
-#### 启动后端
+### 3. 启动
+
+**Windows 一键启动（推荐）：**
+
+```bat
+start-all.bat
+```
+
+**或分别启动：**
+
 ```bash
+# 终端 1 — 后端 http://localhost:8000
 cd backend
 python main.py
-```
-后端服务将运行在 http://localhost:8000
 
-#### 启动前端
-```bash
+# 终端 2 — 前端 http://localhost:5173
 cd frontend
 npm run dev
 ```
-前端服务将运行在 http://localhost:5173
 
-### 5. 访问应用
+浏览器打开：**http://localhost:5173**
 
-打开浏览器访问 http://localhost:5173
+API 文档：**http://localhost:8000/docs**
+
+---
 
 ## 项目结构
 
 ```
 PlantPulse/
-├── frontend/                # 前端项目
+├── frontend/                 # Vue 3 前端
 │   ├── src/
-│   │   ├── App.vue         # 主应用组件
-│   │   ├── main.js         # 入口文件
-│   │   └── style.css       # 样式文件
-│   ├── index.html
-│   └── package.json
+│   │   ├── components/       # Dashboard、PlantLibrary、CareCalendar 等
+│   │   ├── views/            # 助手 / 控制台 / 植物库 / 日历
+│   │   ├── composables/      # useChat、useCalendar、useSmartAlert …
+│   │   └── stores/           # Pinia
+│   └── .env.example
 │
-├── backend/                 # 后端项目
-│   ├── routers/            # API路由
-│   │   ├── chat.py         # 对话接口
-│   │   ├── memory.py       # 记忆接口
-│   │   └── plant.py        # 植物识别接口
-│   ├── services/           # 业务服务
-│   │   ├── llm_service.py  # LLM服务
-│   │   ├── memory_service.py # 记忆服务
-│   │   └── plantnet_service.py # 植物识别服务
-│   ├── models/             # 数据模型
-│   ├── data/               # 数据存储
-│   ├── main.py             # 主程序
-│   └── requirements.txt    # 依赖列表
+├── backend/
+│   ├── routers/              # chat、plant、weather_impact、smart_alerts …
+│   ├── app_services/         # 业务服务（意图、天气、记忆、健康分 …）
+│   ├── models/schemas.py
+│   ├── main.py
+│   ├── requirements.txt
+│   ├── .env.example
+│   └── data/                 # 运行时生成，大部分不在 Git 中
+│       └── memory/_migration/  # 用户档案空模板
 │
+├── data/
+│   └── 中国植物物种名录.json   # 开源附带的植物名录参考数据
+│
+├── start-all.bat
 └── README.md
 ```
 
-## API文档
+---
 
-启动后端服务后,访问以下地址查看API文档:
+## 使用提示
 
-- Swagger UI: http://localhost:8000/docs
-- ReDoc: http://localhost:8000/redoc
+**对话记养护** — 直接说：「今天给绿萝浇了水」，系统写入记录并尝试完成对应日历待办。
 
-## 开发进度
+**问天气影响** — 在控制台查看天气养护影响，或在对话中询问「今天要浇水吗」。
 
-### 第一周 ✅
-- [x] 项目环境搭建
-- [x] 前后端框架搭建
-- [x] 设备身份管理
-- [x] 基础对话功能
-- [x] 长期记忆存储
+**添加植物** — 植物库 → 添加向导，支持拍照识别。
 
-### 第二周 ✅
-- [x] PlantNet API集成
-- [x] 图像上传功能
-- [x] 植物品种识别
-- [x] 识别结果确认
+**告警处理** — 侧边栏或控制台中的智能告警可「立即浇水 / 推迟」等。
 
-### 待完成功能
-- [ ] 养护建议优化
-- [ ] 症状诊断功能
-- [ ] 智能养护提醒
-- [ ] 语音交互功能
-- [ ] 养护日历
-- [ ] 养护报告
+---
 
-## 使用说明
+## 本地数据说明
 
-### 植物识别
-1. 点击"拍照识别"按钮
-2. 上传植物图片
-3. 系统自动识别并显示养护建议
+首次运行会在本机自动创建（**不会上传到 GitHub**）：
 
-### 对话咨询
-- 输入问题,如"我的绿萝叶子发黄了怎么办?"
-- 系统会分析问题并提供解决方案
+| 路径 | 内容 |
+|------|------|
+| `backend/.env` | 你的 API Key |
+| `backend/data/plantpulse.db` | 植物、日历、会话、养护记录 |
+| `backend/data/memory/device_*/` | 长期记忆、天气缓存、每日日志 |
+| `backend/data/plant_db/` 等 | 名称索引等（本地生成或自行维护） |
 
-### 养护记录
-- 对话中提及养护操作,如"我今天给绿萝浇水了"
-- 系统会自动记录并设置下次提醒
+克隆仓库后若植物中文名本地化不完整，可在本地保留或重新生成 `backend/data/plant_db/` 索引文件。
 
-## 注意事项
-
-1. **API 密钥**：复制 `backend/.env.example` 为 `.env` 后填入 Key；`.env` 与 `plantpulse.db` 已在 `.gitignore` 中，请勿提交
-2. **本地数据**：首次运行会自动创建 `backend/data/plantpulse.db` 与 `backend/data/memory/device_*/`，属于本地用户数据
-3. **Fork 使用**：克隆仓库后需自行申请 DashScope、PlantNet、和风天气 API Key
+---
 
 ## 开源与安全
 
-- 本仓库**不包含**任何 API Key 或用户数据库
-- 若你曾在旧版本代码中硬编码过 Key，请在对应云平台**禁用并轮换**密钥
-- 提交 PR 前请确认未包含 `.env`、`*.db`、个人记忆目录
+- 本仓库**不包含** API Key、用户数据库或个人记忆文件  
+- 请勿提交 `.env`、`*.db`、`backend/data/memory/device_*`  
+- Fork 后请使用**自己的** API Key  
 
-## 贡献指南
-
-欢迎提交Issue和Pull Request!
+---
 
 ## 许可证
 
 MIT License
 
-## 联系方式
+---
 
-如有问题,请提交Issue或联系开发者。
+## 贡献
+
+欢迎提交 Issue 与 Pull Request。提交前请确认未包含密钥与个人数据。
