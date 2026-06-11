@@ -45,7 +45,7 @@ AI 驱动的智能植物养护应用：对话即操作、天气联动决策、�
 ### 1. 克隆并安装依赖
 
 ```bash
-git clone https://github.com/你的用户名/PlantPulse.git
+git clone https://github.com/Zeng-r/PlantPulse.git
 cd PlantPulse
 
 # 后端
