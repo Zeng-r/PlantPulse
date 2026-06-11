@@ -73,20 +73,34 @@ logs/
 *.temp
 .cache/
 
-# CodeArts
+# CodeArts / AI 工具本地目录
 .codeartsdoer/
 .arts/
+.claude/
+.codegraph/
 
-# 课程/本地文档（可选，不上传 GitHub）
+# AI 会话/规划产物（本地）
+findings.md
+progress.md
+task_plan.md
+CLAUDE.md
+docs/superpowers/
+
+# 课程/作业/论文（不上传 GitHub）
 *.doc
 *.docx
 *.pdf
 作业*.md
-学号-*.docx
+学号-*
+06-*.md
+09-*.md
+5-作业*.md
+WEEK*-REPORT.md
+课程论文.md
+项目中期报告.md
+项目选题报告.md
+意图识别方案*.md
 scripts/generate_course_paper.py
-
-# Claude 本地配置（含个人路径）
-.claude/settings.local.json
 
 # 备份
 *.bak
